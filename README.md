@@ -19,13 +19,18 @@
 
 ## Screenshots & Previews
 
+### Live Gameplay
+<p align="center">
+  <img src="docs/gameplay.png" alt="Pocket Fighter 2D Gameplay" width="760" />
+</p>
+
 ### Home Screen & App Icon
 | Home Screen | App Icon (Square / Circle / Squircle) |
 | :---: | :---: |
 | <img src="docs/home_screen.png" alt="Home Screen" width="480" /> | <img src="docs/app_icon.png" alt="App Icon Preview" width="480" /> |
 
 ### Articulated Fighter Roster & Skeleton2D Poses
-| All 9 Fighters (Fixed Eyes & Dynamic Hair) | Skeleton2D Combat Poses |
+| All 9 Fighters | Skeleton2D Combat Poses |
 | :---: | :---: |
 | <img src="docs/roster_heads.png" alt="9 Fighter Roster" width="420" /> | <img src="docs/skeleton_poses.png" alt="Skeleton2D Poses" width="460" /> |
 
