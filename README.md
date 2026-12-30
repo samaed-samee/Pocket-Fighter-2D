@@ -34,14 +34,9 @@
 | :---: | :---: |
 | <img src="docs/roster_heads.png" alt="9 Fighter Roster" width="420" /> | <img src="docs/skeleton_poses.png" alt="Skeleton2D Poses" width="460" /> |
 
-### 6 Auto-Switching Dynamic Arenas & Victory Power-Up UI
+### 6 Auto-Switching Dynamic Arenas
 <p align="center">
   <img src="docs/arenas.png" alt="6 Dynamic Arenas" width="760" />
-</p>
-<p align="center">
-  <img src="docs/victory_ui.png" alt="Victory UI Mockup" width="640" />
-  <br />
-  <sub><em>Victory / Power-Up draft mockup — inside Godot 4.3, stat badge pills render with translucent glowing StyleBoxFlat fills and smart word-wrapped descriptions.</em></sub>
 </p>
 
 ---
