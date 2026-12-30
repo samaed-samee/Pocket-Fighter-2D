@@ -1,0 +1,1176 @@
+[gd_scene load_steps=31 format=3 uid="uid://barena001"]
+
+[ext_resource type="Script" path="res://arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" uid="uid://bfighter001" path="res://fighter.tscn" id="2_fighter"]
+[ext_resource type="Script" path="res://enemy_ai.gd" id="3_ai"]
+[ext_resource type="Texture2D" path="res://assets/stages/stage_1_courtyard.jpg" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/p1.png" id="5_p1p"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/p2.png" id="6_p2p"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_left.png" id="7_bleft"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_right.png" id="8_bright"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_jump.png" id="9_bjump"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_attack.png" id="10_batk"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_super.png" id="11_bsup"]
+[ext_resource type="Texture2D" path="res://assets/vfx/glow_circle.png" id="12_glow"]
+[ext_resource type="Texture2D" path="res://assets/vfx/radial_lines.png" id="13_radial"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/home_vignette.png" id="14_vig"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/game_logo.png" id="15_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/btn_fight.png" id="16_bfight"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/btn_fight_hover.png" id="17_bfight_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/btn_nav.png" id="18_bnav"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/btn_nav_hover.png" id="19_bnav_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/btn_nav_gold.png" id="20_bnav_g"]
+[ext_resource type="FontFile" path="res://assets/fonts/RussoOne-Regular.ttf" id="21_russo"]
+[ext_resource type="FontFile" path="res://assets/fonts/ChakraPetch-Bold.ttf" id="22_chakrab"]
+[ext_resource type="FontFile" path="res://assets/fonts/ChakraPetch-SemiBold.ttf" id="23_chakras"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/banner_victory.png" id="24_bvic"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/banner_champion.png" id="25_bchamp"]
+[ext_resource type="Texture2D" path="res://assets/ui/pro/banner_defeat.png" id="26_bdef"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 900)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_move"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 74.0
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="StageBackground" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(640, 360)
+texture = ExtResource("4_bg")
+
+[node name="WeatherParticles" type="CPUParticles2D" parent="."]
+z_index = -2
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(640, 620)
+amount = 46
+lifetime = 3.8
+texture = ExtResource("12_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(700, 60)
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -34)
+initial_velocity_min = 42.0
+initial_velocity_max = 115.0
+scale_amount_min = 0.05
+scale_amount_max = 0.17
+color = Color(1, 0.85, 0.42, 0.65)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 690)
+collision_layer = 1
+collision_mask = 0
+
+[node name="FloorShape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-20, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="LeftWallShape" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1300, 360)
+collision_layer = 1
+collision_mask = 0
+
+[node name="RightWallShape" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Player1" parent="." instance=ExtResource("2_fighter")]
+position = Vector2(310, 610)
+player_id = 1
+character_id = "p1"
+rig_base = 1
+fighter_name = "AZURE"
+super_name = "STORM BREAKER"
+accent_color = Color(0.22, 0.86, 1, 1)
+
+[node name="Player2" parent="." instance=ExtResource("2_fighter")]
+position = Vector2(970, 610)
+player_id = 2
+character_id = "p2"
+rig_base = 2
+fighter_name = "CRIMSON"
+super_name = "INFERNO SLAM"
+accent_color = Color(1, 0.36, 0.16, 1)
+
+[node name="EnemyAI" type="Node" parent="."]
+script = ExtResource("3_ai")
+attack_range = 152.0
+
+[node name="VFXLayer" type="Node2D" parent="."]
+z_index = 10
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="BGM" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="HitLight" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="HitHeavy" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="SuperBoom" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Jump" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="Land" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="FightStart" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="KOBell" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="PowerUp" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="UITap" type="AudioStreamPlayer" parent="SFX"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="SuperDim" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.08, 0.72)
+
+[node name="RadialLines" type="TextureRect" parent="HUD"]
+visible = false
+material = SubResource("CanvasItemMaterial_add")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_radial")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SuperCutIn" type="TextureRect" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -220.0
+offset_right = 220.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_p1p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScreenFlash" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.96, 0.82, 0.75)
+
+[node name="TopHUD" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 148.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TopHUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopHUD/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="P1Portrait" type="TextureRect" parent="HUD/TopHUD/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_p1p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="P1Container" type="VBoxContainer" parent="HUD/TopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="P1Label" type="Label" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P1Container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.1, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 21
+text = "AZURE"
+
+[node name="P1BarStack" type="Control" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P1Container"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="P1LagBar" type="ProgressBar" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P1Container/P1BarStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="P1HealthBar" type="ProgressBar" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P1Container/P1BarStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="P1PowerBar" type="ProgressBar" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P1Container"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="CenterHUD" type="VBoxContainer" parent="HUD/TopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="TimerBox" type="PanelContainer" parent="HUD/TopHUD/MarginContainer/HBoxContainer/CenterHUD"]
+custom_minimum_size = Vector2(92, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/TopHUD/MarginContainer/HBoxContainer/CenterHUD/TimerBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 38
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelBadge" type="Label" parent="HUD/TopHUD/MarginContainer/HBoxContainer/CenterHUD"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 15
+text = "LVL 1/8"
+horizontal_alignment = 1
+
+[node name="MenuMiniButton" type="Button" parent="HUD/TopHUD/MarginContainer/HBoxContainer/CenterHUD"]
+custom_minimum_size = Vector2(84, 24)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 13
+text = "HOME"
+
+[node name="P2Container" type="VBoxContainer" parent="HUD/TopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="P2Label" type="Label" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P2Container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.04, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 21
+text = "CRIMSON"
+horizontal_alignment = 2
+
+[node name="P2BarStack" type="Control" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P2Container"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="P2LagBar" type="ProgressBar" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P2Container/P2BarStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="P2HealthBar" type="ProgressBar" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P2Container/P2BarStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="P2PowerBar" type="ProgressBar" parent="HUD/TopHUD/MarginContainer/HBoxContainer/P2Container"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+fill_mode = 1
+show_percentage = false
+
+[node name="P2Portrait" type="TextureRect" parent="HUD/TopHUD/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("6_p2p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ComboLabel" type="Label" parent="HUD"]
+visible = false
+offset_left = 36.0
+offset_top = 150.0
+offset_right = 380.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(1, 0.9, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 44
+text = "4 HIT!"
+
+[node name="MoveCallout" type="Label" parent="HUD"]
+visible = false
+offset_left = 36.0
+offset_top = 204.0
+offset_right = 440.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.08, 0.18, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 28
+text = "POWERBOMB!"
+
+[node name="BannerLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -95.0
+offset_right = 460.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(460, 70)
+theme_override_colors/font_color = Color(1, 0.92, 0.38, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 72
+text = "FIGHT!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TouchControls" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomLeftAnchor" type="Control" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="LeftButton" type="TouchScreenButton" parent="HUD/TouchControls/BottomLeftAnchor"]
+position = Vector2(96, -84)
+shape = SubResource("CircleShape2D_move")
+passby_press = true
+action = "move_left"
+
+[node name="Icon" type="Sprite2D" parent="HUD/TouchControls/BottomLeftAnchor/LeftButton"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bleft")
+
+[node name="RightButton" type="TouchScreenButton" parent="HUD/TouchControls/BottomLeftAnchor"]
+position = Vector2(236, -84)
+shape = SubResource("CircleShape2D_move")
+passby_press = true
+action = "move_right"
+
+[node name="Icon" type="Sprite2D" parent="HUD/TouchControls/BottomLeftAnchor/RightButton"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_bright")
+
+[node name="BottomRightAnchor" type="Control" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JumpButton" type="TouchScreenButton" parent="HUD/TouchControls/BottomRightAnchor"]
+position = Vector2(-248, -82)
+shape = SubResource("CircleShape2D_move")
+action = "jump"
+
+[node name="Icon" type="Sprite2D" parent="HUD/TouchControls/BottomRightAnchor/JumpButton"]
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("9_bjump")
+
+[node name="AttackButton" type="TouchScreenButton" parent="HUD/TouchControls/BottomRightAnchor"]
+position = Vector2(-98, -92)
+shape = SubResource("CircleShape2D_attack")
+action = "attack"
+
+[node name="Icon" type="Sprite2D" parent="HUD/TouchControls/BottomRightAnchor/AttackButton"]
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("10_batk")
+
+[node name="SuperButton" type="TouchScreenButton" parent="HUD/TouchControls/BottomRightAnchor"]
+position = Vector2(-150, -222)
+shape = SubResource("CircleShape2D_move")
+action = "super_power"
+
+[node name="Icon" type="Sprite2D" parent="HUD/TouchControls/BottomRightAnchor/SuperButton"]
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("11_bsup")
+
+[node name="SuperPctLabel" type="Label" parent="HUD/TouchControls/BottomRightAnchor"]
+offset_left = -214.0
+offset_top = -170.0
+offset_right = -86.0
+offset_bottom = -142.0
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 18
+text = "0%"
+horizontal_alignment = 1
+
+[node name="HomeOverlay" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Vignette" type="TextureRect" parent="HUD/HomeOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_vig")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GameLogo" type="TextureRect" parent="HUD/HomeOverlay"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 12.0
+offset_right = 380.0
+offset_bottom = 190.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("15_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterActions" type="VBoxContainer" parent="HUD/HomeOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -52.0
+offset_right = 196.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="FightBtn" type="TextureButton" parent="HUD/HomeOverlay/CenterActions"]
+custom_minimum_size = Vector2(392, 95)
+layout_mode = 2
+texture_normal = ExtResource("16_bfight")
+texture_hover = ExtResource("17_bfight_h")
+texture_pressed = ExtResource("17_bfight_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HUD/HomeOverlay/CenterActions/FightBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.99, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.06, 0.01, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 42
+text = "FIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FightersBtn" type="TextureButton" parent="HUD/HomeOverlay/CenterActions"]
+custom_minimum_size = Vector2(340, 66)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("18_bnav")
+texture_hover = ExtResource("19_bnav_h")
+texture_pressed = ExtResource("19_bnav_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HUD/HomeOverlay/CenterActions/FightersBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.99, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.08, 0.18, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 24
+text = "FIGHTERS  (9)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StagesBtn" type="TextureButton" parent="HUD/HomeOverlay/CenterActions"]
+custom_minimum_size = Vector2(340, 66)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("20_bnav_g")
+texture_hover = ExtResource("19_bnav_h")
+texture_pressed = ExtResource("19_bnav_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HUD/HomeOverlay/CenterActions/StagesBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 24
+text = "STAGES  (1-8)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusBar" type="PanelContainer" parent="HUD/HomeOverlay"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/HomeOverlay/StatusBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+
+[node name="HBox" type="HBoxContainer" parent="HUD/HomeOverlay/StatusBar/Margin"]
+layout_mode = 2
+alignment = 1
+
+[node name="HeroInfoLabel" type="Label" parent="HUD/HomeOverlay/StatusBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.54, 0.94, 1, 1)
+theme_override_fonts/font = ExtResource("23_chakras")
+theme_override_font_sizes/font_size = 18
+text = "HERO: AZURE  •  BASE POWER"
+
+[node name="MatchInfoLabel" type="Label" parent="HUD/HomeOverlay/StatusBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 18
+text = "LVL 1  •  CRIMSON  •  Sunset Courtyard"
+horizontal_alignment = 1
+
+[node name="RightRow" type="HBoxContainer" parent="HUD/HomeOverlay/StatusBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="VersionLbl" type="Label" parent="HUD/HomeOverlay/StatusBar/Margin/HBox/RightRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 0.82)
+theme_override_fonts/font = ExtResource("23_chakras")
+theme_override_font_sizes/font_size = 16
+text = "v7.2"
+
+[node name="SoundToggleBtn" type="Button" parent="HUD/HomeOverlay/StatusBar/Margin/HBox/RightRow"]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 15
+text = "SOUND ON"
+
+[node name="ExitBtn" type="Button" parent="HUD/HomeOverlay/StatusBar/Margin/HBox/RightRow"]
+custom_minimum_size = Vector2(88, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.88, 1)
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 15
+text = "EXIT"
+
+[node name="SelectOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.09, 0.88)
+
+[node name="Margin" type="MarginContainer" parent="HUD/SelectOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="HUD/SelectOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="HUD/SelectOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BackBtn" type="Button" parent="HUD/SelectOverlay/Margin/VBox/TopBar"]
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 18
+text = "< BACK"
+
+[node name="TabFightersBtn" type="Button" parent="HUD/SelectOverlay/Margin/VBox/TopBar"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 20
+text = "FIGHTERS (9)"
+
+[node name="TabStagesBtn" type="Button" parent="HUD/SelectOverlay/Margin/VBox/TopBar"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 20
+text = "STAGES (1-8)"
+
+[node name="Spacer" type="Control" parent="HUD/SelectOverlay/Margin/VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetPowersButton" type="Button" parent="HUD/SelectOverlay/Margin/VBox/TopBar"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 15
+text = "RESET UPGRADES"
+
+[node name="FightersPage" type="VBoxContainer" parent="HUD/SelectOverlay/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="HeroDetailCard" type="PanelContainer" parent="HUD/SelectOverlay/Margin/VBox/FightersPage"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="BigPortrait" type="TextureRect" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox"]
+custom_minimum_size = Vector2(190, 190)
+layout_mode = 2
+texture = ExtResource("5_p1p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="HeroName" type="Label" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.94, 1, 1)
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 42
+text = "AZURE"
+
+[node name="HeroMeta" type="Label" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 19
+text = "Storm Striker  •  SUPER: STORM BREAKER"
+
+[node name="AtkBar" type="ProgressBar" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox/Info"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+value = 80.0
+show_percentage = false
+
+[node name="SpdBar" type="ProgressBar" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox/Info"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+value = 85.0
+show_percentage = false
+
+[node name="HpBar" type="ProgressBar" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox/Info"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+value = 80.0
+show_percentage = false
+
+[node name="UpgradesLabel" type="Label" parent="HUD/SelectOverlay/Margin/VBox/FightersPage/HeroDetailCard/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 1, 0.78, 1)
+theme_override_fonts/font = ExtResource("23_chakras")
+theme_override_font_sizes/font_size = 16
+text = "ATK  /  SPD  /  HP  •  BASE HERO"
+
+[node name="HeroGrid" type="HBoxContainer" parent="HUD/SelectOverlay/Margin/VBox/FightersPage"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StagesPage" type="CenterContainer" parent="HUD/SelectOverlay/Margin/VBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StagesGrid" type="GridContainer" parent="HUD/SelectOverlay/Margin/VBox/StagesPage"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 4
+
+[node name="StartRow" type="HBoxContainer" parent="HUD/SelectOverlay/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="StartBattleBtn" type="TextureButton" parent="HUD/SelectOverlay/Margin/VBox/StartRow"]
+custom_minimum_size = Vector2(360, 86)
+layout_mode = 2
+texture_normal = ExtResource("16_bfight")
+texture_hover = ExtResource("17_bfight_h")
+texture_pressed = ExtResource("17_bfight_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HUD/SelectOverlay/Margin/VBox/StartRow/StartBattleBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.99, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.06, 0.01, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 34
+text = "START BATTLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PowerUpOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.1, 0.78)
+
+[node name="VictoryGlow" type="TextureRect" parent="HUD/PowerUpOverlay"]
+modulate = Color(1, 0.78, 0.24, 0.36)
+material = SubResource("CanvasItemMaterial_add")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -460.0
+offset_top = -120.0
+offset_right = 460.0
+offset_bottom = 420.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("12_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VictorySparks" type="CPUParticles2D" parent="HUD/PowerUpOverlay"]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(640, 740)
+amount = 42
+lifetime = 2.6
+texture = ExtResource("12_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(640, 20)
+direction = Vector2(0, -1)
+spread = 24.0
+gravity = Vector2(0, -45)
+initial_velocity_min = 90.0
+initial_velocity_max = 220.0
+scale_amount_min = 0.06
+scale_amount_max = 0.18
+color = Color(1, 0.88, 0.32, 0.85)
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PowerUpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="WinBanner" type="TextureRect" parent="HUD/PowerUpOverlay/VBox"]
+custom_minimum_size = Vector2(740, 168)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("24_bvic")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatusPill" type="PanelContainer" parent="HUD/PowerUpOverlay/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SubTitle" type="Label" parent="HUD/PowerUpOverlay/VBox/StatusPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 20
+text = "HP LEFT: 100%  •  NEXT: L2 VERDANT"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="HUD/PowerUpOverlay/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="KOOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.01, 0.03, 0.80)
+
+[node name="DefeatGlow" type="TextureRect" parent="HUD/KOOverlay"]
+modulate = Color(1, 0.16, 0.24, 0.34)
+material = SubResource("CanvasItemMaterial_add")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -320.0
+offset_right = 460.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/KOOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/KOOverlay/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="DefeatBanner" type="TextureRect" parent="HUD/KOOverlay/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(720, 166)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("26_bdef")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WinnerLabel" type="Label" parent="HUD/KOOverlay/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 30
+text = "CRIMSON WINS!"
+horizontal_alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="HUD/KOOverlay/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="HUD/KOOverlay/CenterContainer/VBoxContainer/BtnRow"]
+custom_minimum_size = Vector2(310, 78)
+layout_mode = 2
+texture_normal = ExtResource("16_bfight")
+texture_hover = ExtResource("17_bfight_h")
+texture_pressed = ExtResource("17_bfight_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HUD/KOOverlay/CenterContainer/VBoxContainer/BtnRow/RestartButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.99, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.06, 0.01, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 30
+text = "REMATCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="HUD/KOOverlay/CenterContainer/VBoxContainer/BtnRow"]
+custom_minimum_size = Vector2(280, 74)
+layout_mode = 2
+texture_normal = ExtResource("18_bnav")
+texture_hover = ExtResource("19_bnav_h")
+texture_pressed = ExtResource("19_bnav_h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HUD/KOOverlay/CenterContainer/VBoxContainer/BtnRow/MenuButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.99, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.08, 0.18, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 24
+text = "HOME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitOverlay" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.09, 0.84)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/ExitOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExitCard" type="PanelContainer" parent="HUD/ExitOverlay/CenterContainer"]
+custom_minimum_size = Vector2(560, 268)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ExitOverlay/CenterContainer/ExitCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="AccentBar" type="Panel" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="ExitTitle" type="Label" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.05, 0.14, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 38
+text = "EXIT GAME?"
+horizontal_alignment = 1
+
+[node name="ExitSubtitle" type="Label" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.91, 0.98, 0.95)
+theme_override_fonts/font = ExtResource("22_chakrab")
+theme_override_font_sizes/font_size = 18
+text = "Progress is saved. Are you sure you want to exit?"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Spacer" type="Control" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="BtnRow" type="HBoxContainer" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="StayBtn" type="Button" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox/BtnRow"]
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.99, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.08, 0.18, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 20
+text = "STAY"
+
+[node name="HomeBtn" type="Button" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox/BtnRow"]
+visible = false
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 20
+text = "HOME"
+
+[node name="ConfirmExitBtn" type="Button" parent="HUD/ExitOverlay/CenterContainer/ExitCard/VBox/BtnRow"]
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.03, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("21_russo")
+theme_override_font_sizes/font_size = 20
+text = "EXIT"

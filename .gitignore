@@ -1,0 +1,22 @@
+# Godot 4+ caches & exports
+.godot/
+.nomedia
+export.cfg
+export_credentials.cfg
+
+# Build outputs (APKs are attached to GitHub Releases)
+build/
+*.apk
+*.aab
+*.idsig
+
+# Keystores & secrets
+*.keystore
+*.jks
+
+# Temporary test scripts & OS files
+_v*_test.gd*
+_v*_check.gd*
+.DS_Store
+Thumbs.db
+*.tmp

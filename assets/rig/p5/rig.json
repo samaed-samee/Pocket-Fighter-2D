@@ -1,0 +1,179 @@
+{
+  "canvas": [
+    444,
+    552
+  ],
+  "foot_center": [
+    222.0,
+    540.0
+  ],
+  "pivots": {
+    "hip": [
+      232.0,
+      268.0
+    ],
+    "head": [
+      256.0,
+      128.0
+    ],
+    "sash": [
+      206.0,
+      118.0
+    ],
+    "far_shoulder": [
+      296.0,
+      152.0
+    ],
+    "far_elbow": [
+      344.0,
+      212.0
+    ],
+    "near_shoulder": [
+      182.0,
+      148.0
+    ],
+    "near_elbow": [
+      140.0,
+      216.0
+    ],
+    "far_hip": [
+      278.0,
+      300.0
+    ],
+    "far_knee": [
+      362.0,
+      372.0
+    ],
+    "near_hip": [
+      204.0,
+      304.0
+    ],
+    "near_knee": [
+      148.0,
+      404.0
+    ]
+  },
+  "parts": {
+    "sash": {
+      "file": "sash.png",
+      "offset": [
+        -189.0,
+        -43.0
+      ],
+      "size": [
+        203,
+        136
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "offset": [
+        -61.0,
+        -121.0
+      ],
+      "size": [
+        135,
+        139
+      ]
+    },
+    "far_upper_arm": {
+      "file": "far_upper_arm.png",
+      "offset": [
+        -20.0,
+        -53.0
+      ],
+      "size": [
+        87,
+        132
+      ]
+    },
+    "far_forearm": {
+      "file": "far_forearm.png",
+      "offset": [
+        -30.0,
+        -113.0
+      ],
+      "size": [
+        72,
+        137
+      ]
+    },
+    "near_upper_arm": {
+      "file": "near_upper_arm.png",
+      "offset": [
+        -85.0,
+        -21.0
+      ],
+      "size": [
+        107,
+        109
+      ]
+    },
+    "near_forearm": {
+      "file": "near_forearm.png",
+      "offset": [
+        -32.0,
+        -29.0
+      ],
+      "size": [
+        108,
+        92
+      ]
+    },
+    "far_thigh": {
+      "file": "far_thigh.png",
+      "offset": [
+        -35.0,
+        -26.0
+      ],
+      "size": [
+        144,
+        143
+      ]
+    },
+    "far_shin": {
+      "file": "far_shin.png",
+      "offset": [
+        -41.0,
+        -23.0
+      ],
+      "size": [
+        108,
+        170
+      ]
+    },
+    "near_thigh": {
+      "file": "near_thigh.png",
+      "offset": [
+        -106.0,
+        -26.0
+      ],
+      "size": [
+        158,
+        150
+      ]
+    },
+    "near_shin": {
+      "file": "near_shin.png",
+      "offset": [
+        -97.0,
+        -23.0
+      ],
+      "size": [
+        137,
+        165
+      ]
+    },
+    "torso": {
+      "file": "torso.png",
+      "offset": [
+        -68.0,
+        -159.0
+      ],
+      "size": [
+        164,
+        227
+      ]
+    }
+  }
+}

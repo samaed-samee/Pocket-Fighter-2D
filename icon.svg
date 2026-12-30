@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#171c29"/>
+  <rect x="0" y="392" width="512" height="120" rx="0" fill="#333b4a"/>
+  <rect x="0" y="392" width="512" height="10" fill="#738cb8"/>
+  <!-- Player 1 (Blue) -->
+  <rect x="116" y="210" width="90" height="182" rx="10" fill="#338cff"/>
+  <polygon points="128,210 124,158 161,142 198,158 194,210" fill="#d9e6ff"/>
+  <rect x="166" y="168" width="32" height="18" rx="4" fill="#fff233"/>
+  <rect x="190" y="246" width="66" height="32" rx="8" fill="#f2c799"/>
+  <!-- Hit spark -->
+  <polygon points="256,228 274,250 302,240 280,264 300,290 272,276 254,298 248,270 222,262 248,252" fill="#ffbe26"/>
+  <!-- Player 2 (Red) -->
+  <rect x="306" y="210" width="90" height="182" rx="10" fill="#f2474d"/>
+  <polygon points="318,210 314,158 351,142 388,158 384,210" fill="#ffd9dc"/>
+  <rect x="314" y="168" width="32" height="18" rx="4" fill="#fff233"/>
+  <rect x="258" y="246" width="64" height="32" rx="8" fill="#f2c799"/>
+</svg>
